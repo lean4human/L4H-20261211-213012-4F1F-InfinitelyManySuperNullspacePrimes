@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, a binary matrix of size $(n-1)\\times(n-1)$",
+      "id": "positive-index-square-size",
+      "lean_fragment": "  let isSuperNullspacePrime (n : ℕ) : Prop :=\n    let d := n - 1\n    1 ≤ n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Binary entries can be viewed as elements of $\\mathbb{F}_2$. The parity condition requires the sum of the specified entries to be zero in this field.",
+      "id": "binary-field",
+      "lean_fragment": "  let SquareMatrix (d : ℕ) := Matrix (Fin d) (Fin d) (ZMod 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, a binary matrix of size $(n-1)\\times(n-1)$ is a **nullspace matrix** if it is nonzero and, at each position, the entry there together with its horizontal and vertical neighbors inside the matrix contains an even number of ones.",
+      "id": "nonzero-witness",
+      "lean_fragment": "  let isNullspace (d : ℕ) (A : SquareMatrix d) : Prop :=\n    (∃ i j : Fin d, A i j ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, a binary matrix of size $(n-1)\\times(n-1)$ is a **nullspace matrix** if it is nonzero and, at each position, the entry there together with its horizontal and vertical neighbors inside the matrix contains an even number of ones.",
+      "id": "closed-neighborhood-parity",
+      "lean_fragment": "  let closedNeighborhood (d : ℕ) (i j : Fin d) : Finset (Fin d × Fin d) :=\n    Finset.univ.filter fun p =>\n      (p.1 = i ∧ p.2 = j) ∨\n      (p.2 = j ∧ (p.1.val + 1 = i.val ∨ i.val + 1 = p.1.val)) ∨\n      (p.1 = i ∧ (p.2.val + 1 = j.val ∨ j.val + 1 = p.2.val))\n  let isNullspace (d : ℕ) (A : SquareMatrix d) : Prop :=\n    (∃ i j : Fin d, A i j ≠ 0) ∧\n    ∀ i j : Fin d, Finset.sum (closedNeighborhood d i j) (fun p => A p.1 p.2) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nullspace matrix is **composite** if it has an all-zero row or an all-zero column.",
+      "id": "composite-zero-line",
+      "lean_fragment": "  let hasZeroLine (d : ℕ) (A : SquareMatrix d) : Prop :=\n    (∃ i : Fin d, ∀ j : Fin d, A i j = 0) ∨\n    (∃ j : Fin d, ∀ i : Fin d, A i j = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integer $n$ is **super nullspace-prime** if a nullspace matrix of size $(n-1)\\times(n-1)$ exists and no nullspace matrix of that size is composite.",
+      "id": "super-nullspace-prime",
+      "lean_fragment": "  let isSuperNullspacePrime (n : ℕ) : Prop :=\n    let d := n - 1\n    1 ≤ n ∧\n      (∃ A : SquareMatrix d, isNullspace d A) ∧\n      ¬ (∃ A : SquareMatrix d, isNullspace d A ∧ hasZeroLine d A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture states that there are infinitely many super nullspace-primes.",
+      "id": "infinitude",
+      "lean_fragment": "  Set.Infinite {n : ℕ | isSuperNullspacePrime n}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ae16f8b3363a3840d85cc1f22b5418df93670fd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the infinitude conjecture using a finite square matrix and the parity equation at every cell. It requires a nonzero solution and excludes a solution with a wholly zero row or column at the same size.",
+      "credit": "William F. Klostermeyer and John Goldwasser are credited with the conjecture in their 2002 paper. Klostermeyer explicitly restates their second conjecture as Conjecture One on page three of his 2026 preprint.",
+      "motivation": "Closed-neighborhood parity on a square grid gives a linear system over the two-element field. The conjecture asks whether arbitrarily large square grids have a nonzero solution while every nonzero solution has a nonzero entry in each row and each column.",
+      "statement": "For a positive integer $n$, a binary matrix of size $(n-1)\\times(n-1)$ is a **nullspace matrix** if it is nonzero and, at each position, the entry there together with its horizontal and vertical neighbors inside the matrix contains an even number of ones. A nullspace matrix is **composite** if it has an all-zero row or an all-zero column.\n\nThe integer $n$ is **super nullspace-prime** if a nullspace matrix of size $(n-1)\\times(n-1)$ exists and no nullspace matrix of that size is composite.\n\nThe conjecture states that there are infinitely many super nullspace-primes.",
+      "title": "Are there infinitely many super nullspace-primes?"
+    },
+    "zh": {
+      "contribution": "冻结命题用有限正方形矩阵和逐格的闭邻域奇偶方程表达无穷性猜想。每个符合条件的尺寸都须有非零解，且同一尺寸的非零解中不得出现全零行或全零列。",
+      "credit": "依 William F. Klostermeyer 在二〇二六年预印本第三页的明确说明，这条猜想由他和 John Goldwasser 在二〇〇二年合著论文中提出，原编号为第二个猜想，预印本将其重述为猜想一。",
+      "motivation": "正方形网格的闭邻域奇偶条件构成二元域上的线性方程组。猜想询问是否有边长任意大的正方形网格，既有非零解，又使每个非零解的每行每列都有非零条目。",
+      "statement": "设 $n$ 为正整数。一个尺寸为 $(n-1)\\times(n-1)$ 的非零二元矩阵称为**零空间矩阵**，如果在每个位置，该处的条目与矩阵内上下左右直接相邻的条目合起来恰有偶数个一。若零空间矩阵至少有一行全为零或至少有一列全为零，则称它为**复合零空间矩阵**。\n\n若存在一个尺寸为 $(n-1)\\times(n-1)$ 的零空间矩阵，且这个尺寸的零空间矩阵中没有复合零空间矩阵，则称 $n$ 为**超零空间素数**。\n\n猜想断言存在无穷多个超零空间素数。",
+      "title": "是否存在无穷多个超零空间素数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213012-4F1F-InfinitelyManySuperNullspacePrimes",
+  "review_scope": {
+    "boundary_cases": "At grid boundaries the closed neighborhood includes only existing cells. The empty grid has no nonzero entry, and the single-cell parity equation forces the only entry to vanish.",
+    "correspondence": {
+      "conclusion": "There are infinitely many distinct candidates meeting both matrix conditions at their prescribed side length.",
+      "correspondence": "The finite square indices give the dimension, the field sum gives parity, and the two quantifier clauses give existence and the exclusion of all composite witnesses. The set of qualifying natural numbers is asserted infinite.",
+      "definitions": "Pages one through three define nonzero binary nullspace matrices by closed-neighborhood parity, composite matrices by a zero row or column, and super nullspace-primes by existence and exclusion at the same square size.",
+      "hypotheses": "Candidates are positive integers. Both matrix quantifiers use binary square matrices whose side length is one less than the candidate, with the nullspace conditions imposed at all cells.",
+      "reviewer": "site-review-Ok5j1dCgxAwodqZ9o9MpyrEgl-3__uARkB_atQ2Vgg4",
+      "scope": "The target covers the full infinitude conjecture in the 2026 authorial restatement. The original attribution follows its explicit reference to the second conjecture in the 2002 Klostermeyer and Goldwasser paper.",
+      "source_statement": "Section Two, Conjecture One, page three of Prime Nullspace Matrices and Even Dominating Sets asserts that there are infinitely many super nullspace-primes."
+    },
+    "dependencies": "The target imports Mathlib and uses its standard natural numbers, matrices, residues modulo two, finite sets and set infinitude. The correspondence relies on the definitions and conjecture in the cited preprint.",
+    "domains": "Candidate integers are positive. The rows and columns range over finite index sets of the specified side length, and entries lie in the field with two elements.",
+    "nonvacuity": "The positive existence clause requires a nonzero matrix. It prevents any size without a nullspace matrix from qualifying solely because there is no composite matrix.",
+    "preparer": "site-publication-7ae16f8b3363a3840d85cc1f22b5418df93670fd",
+    "reviewer": "site-review-Ok5j1dCgxAwodqZ9o9MpyrEgl-3__uARkB_atQ2Vgg4",
+    "source_sha256": "58337436eef9778453c5031a4cde83ee75f7e58d7ad2080d92fbe3279251c16d",
+    "target_digest": "a547e0f66ff19fa3208456d22b6441b129ef50b0f34490416eac5efdd53f75cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William F. Klostermeyer",
+      "John Goldwasser"
+    ],
+    "locator": "The second conjecture of Klostermeyer and Goldwasser’s paper in Fibonacci Quarterly, restated as Conjecture One in Section Two on page three of Klostermeyer’s preprint.",
+    "path": "README.md",
+    "prior_credit": "William F. Klostermeyer and John Goldwasser proposed the conjecture in their 2002 paper, as credited in William F. Klostermeyer’s 2026 restatement.",
+    "revision": "7ae16f8b3363a3840d85cc1f22b5418df93670fd",
+    "sha256": "58337436eef9778453c5031a4cde83ee75f7e58d7ad2080d92fbe3279251c16d"
+  },
+  "source_digest": "58337436eef9778453c5031a4cde83ee75f7e58d7ad2080d92fbe3279251c16d",
+  "sources": {
+    "README.md": {
+      "sha256": "58337436eef9778453c5031a4cde83ee75f7e58d7ad2080d92fbe3279251c16d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let SquareMatrix (d : ℕ) := Matrix (Fin d) (Fin d) (ZMod 2)\n  let closedNeighborhood (d : ℕ) (i j : Fin d) : Finset (Fin d × Fin d) :=\n    Finset.univ.filter fun p =>\n      (p.1 = i ∧ p.2 = j) ∨\n      (p.2 = j ∧ (p.1.val + 1 = i.val ∨ i.val + 1 = p.1.val)) ∨\n      (p.1 = i ∧ (p.2.val + 1 = j.val ∨ j.val + 1 = p.2.val))\n  let isNullspace (d : ℕ) (A : SquareMatrix d) : Prop :=\n    (∃ i j : Fin d, A i j ≠ 0) ∧\n    ∀ i j : Fin d, Finset.sum (closedNeighborhood d i j) (fun p => A p.1 p.2) = 0\n  let hasZeroLine (d : ℕ) (A : SquareMatrix d) : Prop :=\n    (∃ i : Fin d, ∀ j : Fin d, A i j = 0) ∨\n    (∃ j : Fin d, ∀ i : Fin d, A i j = 0)\n  let isSuperNullspacePrime (n : ℕ) : Prop :=\n    let d := n - 1\n    1 ≤ n ∧\n      (∃ A : SquareMatrix d, isNullspace d A) ∧\n      ¬ (∃ A : SquareMatrix d, isNullspace d A ∧ hasZeroLine d A)\n  Set.Infinite {n : ℕ | isSuperNullspacePrime n}\n",
+    "state": "preparing",
+    "target_digest": "a547e0f66ff19fa3208456d22b6441b129ef50b0f34490416eac5efdd53f75cf"
+  },
+  "target_id": "proposition"
+}

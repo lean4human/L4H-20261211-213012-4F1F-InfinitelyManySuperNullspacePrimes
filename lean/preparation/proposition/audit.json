@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero fails the positivity guard. The candidate one gives the empty matrix and fails the required nonzero witness.",
+      "clause": "positive-index-square-size",
+      "conclusion": "Both matrix obligations for a given candidate use its single prescribed square size.",
+      "definitions": "The side length is the candidate minus one. The same finite index type is used for the rows and columns of the matrix.",
+      "dependencies": "The dimension uses natural subtraction and the row and column bounds come from the standard finite index type in Mathlib.",
+      "hypotheses": "A positive candidate has a natural side length equal to its ordinary integer predecessor, so natural subtraction gives the intended dimension.",
+      "nonvacuity": "The positivity guard only restricts the index domain. A separate existential conjunct requires an actual nonzero parity solution.",
+      "quantifiers": "Each candidate ranges over the natural numbers and the first conjunct imposes positivity before membership in the infinite set.",
+      "scope_and_credit": "The square dimension is the one in the definition following Theorem Five on page three of Klostermeyer’s restatement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty matrix still has a binary entry type, but it cannot supply a nonzero entry required for a nullspace matrix.",
+      "clause": "binary-field",
+      "conclusion": "Zero and one and their finite sums have the same parity interpretation as the binary arithmetic of the source.",
+      "definitions": "Elements of the field of residues modulo two encode the binary entries, and a sum vanishes precisely when the count of ones is even.",
+      "dependencies": "The coefficient type is Mathlib’s residues modulo two, with the matrix type indexed by the same finite type on both axes.",
+      "hypotheses": "The binary entry restriction is enforced by the matrix type, and applies to every witness tested by the neighborhood equations.",
+      "nonvacuity": "The ambient field permits the zero matrix. The nullspace predicate separately excludes that matrix by its nonzero entry condition.",
+      "quantifiers": "For each fixed size the existence and exclusion clauses both range over matrices whose entries lie in the two-element field.",
+      "scope_and_credit": "The binary convention and reduction modulo two come from the introduction on page one of Klostermeyer’s preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With an empty index type the existential condition fails. For a single cell, the parity equation forces that entry to vanish.",
+      "clause": "nonzero-witness",
+      "conclusion": "The nonzero witness is a required conjunct of the nullspace definition wherever the target uses it.",
+      "definitions": "The first conjunct of the nullspace predicate expresses that a binary matrix has at least one entry equal to one.",
+      "dependencies": "The witness uses ordinary finite row and column indices and the zero of the binary field supplied by Mathlib.",
+      "hypotheses": "The witness and the neighborhood equations refer to one and the same matrix over the two-element field.",
+      "nonvacuity": "The pointwise equations alone admit the zero matrix. A nonzero cell is needed for any admissible existence witness.",
+      "quantifiers": "There must exist a row index and a column index at whose intersection the entry is nonzero for the chosen matrix.",
+      "scope_and_credit": "The author expressly starts the definition on page one with a nonzero binary matrix. The frozen manuscript preserves that condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an edge or corner only the valid orthogonal neighbors appear. For a single cell the sum consists of that cell alone.",
+      "clause": "closed-neighborhood-parity",
+      "conclusion": "Vanishing of the neighborhood sum is equivalent to an even number of ones among precisely the specified entries.",
+      "definitions": "The filter includes the cell itself and cells with one coordinate unchanged and the other one step away in either direction.",
+      "dependencies": "The finite filter and sum are standard Mathlib operations. The neighbor comparisons use natural coordinate values with ordinary addition.",
+      "hypotheses": "All coordinates are valid finite indices, and summands belong to the binary field as in the source’s parity convention.",
+      "nonvacuity": "The parity equations apply to every valid position of a chosen matrix. The required nonzero witness rules out an empty-grid solution.",
+      "quantifiers": "For every pair of valid indices the sum of exactly the cells in that pair’s closed grid neighborhood must equal zero.",
+      "scope_and_credit": "Page one defines the local condition using the entry itself and its rectilinear neighbors, with arithmetic carried out modulo two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For size zero neither line index exists. A zero line in a positive size is tested across the entire row or column.",
+      "clause": "composite-zero-line",
+      "conclusion": "An all-zero row or an all-zero column is sufficient for compositeness, including when both kinds of lines occur.",
+      "definitions": "The two disjuncts express a wholly zero row and a wholly zero column. The super-prime predicate tests this property on nullspace matrices.",
+      "dependencies": "The row and column quantifiers use the finite index types of the same square matrix and compare entries with field zero.",
+      "hypotheses": "A candidate composite matrix satisfies the complete nullspace predicate in addition to the displayed zero-line property.",
+      "nonvacuity": "For a nonzero candidate, some entry anywhere must remain nonzero even when the matrix has an all-zero row or column.",
+      "quantifiers": "There exists one row whose entries all vanish, or there exists one column whose entries all vanish.",
+      "scope_and_credit": "The zero row or column criterion is the definition at the start of Section Two on page two of Klostermeyer’s preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a size with no nullspace matrix the exclusion holds vacuously but the first existential fails, so the candidate does not qualify.",
+      "clause": "super-nullspace-prime",
+      "conclusion": "Equivalently every nullspace matrix of the indicated size has a nonzero entry in every row and every column, and at least one such matrix exists.",
+      "definitions": "The common dimension is one less than the candidate, and a forbidden witness is a nullspace matrix with an all-zero row or column.",
+      "dependencies": "The predicate expands to the locally defined matrix, nullspace and zero-line predicates together with natural positivity.",
+      "hypotheses": "Both conjuncts use identical square index types and the same nonzero closed-neighborhood parity predicate.",
+      "nonvacuity": "A single composite witness defeats the exclusion even if another matrix of the same size has no zero line.",
+      "quantifiers": "For a fixed positive candidate one nullspace matrix must exist, and the separate existential for a composite nullspace matrix is negated.",
+      "scope_and_credit": "The author gives both clauses immediately after Theorem Five on page three and illustrates the distinction using the candidate sixty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither zero nor an unsupported empty-grid dimension can enter the candidate set, and finitely many small examples cannot meet the conclusion.",
+      "clause": "infinitude",
+      "conclusion": "The target asserts infinitely many distinct super nullspace-prime integers in the positive direction of the conjecture.",
+      "definitions": "The set consists exactly of the candidates satisfying the preceding super nullspace-prime predicate.",
+      "dependencies": "The infinitude statement uses Mathlib’s standard predicate for an infinite set of natural numbers.",
+      "hypotheses": "The membership test includes positivity, existence of a nonzero square nullspace matrix and exclusion of every composite matrix of that size.",
+      "nonvacuity": "An infinite inventory requires distinct candidate integers. The existence clause prevents dimensions without nullspace solutions from contributing.",
+      "quantifiers": "The set of qualifying natural numbers is infinite, which on the natural numbers means that qualifying numbers occur above every bound.",
+      "scope_and_credit": "Conjecture One on page three states exactly this infinitude, explicitly restated from the second conjecture of the 2002 joint paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ebee18ff51caf52478874892c8702b7b972c0c1b54eaf6c2cc344b09ae741be9",
+  "repository": "lean4human/L4H-20261211-213012-4F1F-InfinitelyManySuperNullspacePrimes",
+  "reviewer_operation": "site-review-Ok5j1dCgxAwodqZ9o9MpyrEgl-3__uARkB_atQ2Vgg4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover the index and square size, binary field, nonzero witness, parity at all valid closed neighborhoods, composite zero-line criterion, both same-size quantifier obligations and the infinitude conclusion. These are the complete conditions of page one, page two and the definition and Conjecture One on page three. The author explicitly attributes the conjecture to the 2002 joint paper. The fixed wording reviewed here is the 2026 restatement. The adjacent results on ordinary nullspace-primes and sufficient conditions provide context for this conjecture.",
+  "source_digest": "58337436eef9778453c5031a4cde83ee75f7e58d7ad2080d92fbe3279251c16d",
+  "target_id": "proposition"
+}
