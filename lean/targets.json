@@ -24,6 +24,30 @@
           "value": "这条猜想问，是否存在边长任意大的正方形网格，使其闭邻域奇偶方程组有非零二元解，而且每个非零解的每一行和每一列都至少有一个非零条目。"
         }
       },
+      "review": {
+        "boundary_cases": "At grid boundaries the closed neighborhood includes only existing cells. The empty grid has no nonzero entry, and the single-cell parity equation forces the only entry to vanish.",
+        "correspondence": {
+          "conclusion": "There are infinitely many distinct candidates meeting both matrix conditions at their prescribed side length.",
+          "correspondence": "The finite square indices give the dimension, the field sum gives parity, and the two quantifier clauses give existence and the exclusion of all composite witnesses. The set of qualifying natural numbers is asserted infinite.",
+          "definitions": "Pages one through three define nonzero binary nullspace matrices by closed-neighborhood parity, composite matrices by a zero row or column, and super nullspace-primes by existence and exclusion at the same square size.",
+          "hypotheses": "Candidates are positive integers. Both matrix quantifiers use binary square matrices whose side length is one less than the candidate, with the nullspace conditions imposed at all cells.",
+          "reviewer": "site-review-Ok5j1dCgxAwodqZ9o9MpyrEgl-3__uARkB_atQ2Vgg4",
+          "scope": "The target covers the full infinitude conjecture in the 2026 authorial restatement. The original attribution follows its explicit reference to the second conjecture in the 2002 Klostermeyer and Goldwasser paper.",
+          "source_statement": "Section Two, Conjecture One, page three of Prime Nullspace Matrices and Even Dominating Sets asserts that there are infinitely many super nullspace-primes."
+        },
+        "dependencies": "The target imports Mathlib and uses its standard natural numbers, matrices, residues modulo two, finite sets and set infinitude. The correspondence relies on the definitions and conjecture in the cited preprint.",
+        "domains": "Candidate integers are positive. The rows and columns range over finite index sets of the specified side length, and entries lie in the field with two elements.",
+        "evidence": {
+          "audit_sha256": "2d6ed513103b1e8b86f0d46b8e2c13dfa5f9707a7b9bf400368fdc43a0a885e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ebee18ff51caf52478874892c8702b7b972c0c1b54eaf6c2cc344b09ae741be9"
+        },
+        "nonvacuity": "The positive existence clause requires a nonzero matrix. It prevents any size without a nullspace matrix from qualifying solely because there is no composite matrix.",
+        "preparer": "site-publication-7ae16f8b3363a3840d85cc1f22b5418df93670fd",
+        "reviewer": "site-review-Ok5j1dCgxAwodqZ9o9MpyrEgl-3__uARkB_atQ2Vgg4",
+        "source_sha256": "58337436eef9778453c5031a4cde83ee75f7e58d7ad2080d92fbe3279251c16d",
+        "target_digest": "a547e0f66ff19fa3208456d22b6441b129ef50b0f34490416eac5efdd53f75cf"
+      },
       "source": {
         "authors": [
           "William F. Klostermeyer",
@@ -35,7 +59,7 @@
         "revision": "7ae16f8b3363a3840d85cc1f22b5418df93670fd",
         "sha256": "58337436eef9778453c5031a4cde83ee75f7e58d7ad2080d92fbe3279251c16d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a547e0f66ff19fa3208456d22b6441b129ef50b0f34490416eac5efdd53f75cf"
     }
   }
