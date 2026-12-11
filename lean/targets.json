@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-213012-4F1F-InfinitelyManySuperNullspacePrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, a binary matrix of size $(n-1)\\times(n-1)$ is a **nullspace matrix** if it is nonzero and, at each position, the entry there together with its horizontal and vertical neighbors inside the matrix contains an even number of ones. A nullspace matrix is **composite** if it has an all-zero row or an all-zero column.\n\nThe integer $n$ is **super nullspace-prime** if a nullspace matrix of size $(n-1)\\times(n-1)$ exists and no nullspace matrix of that size is composite.\n\nThe conjecture states that there are infinitely many super nullspace-primes.",
+          "title": "Are there infinitely many super nullspace-primes?",
+          "value": "The conjecture asks whether arbitrarily large square grids admit a nonzero binary solution to the closed neighborhood parity equations while every nonzero solution has a nonzero entry in each row and column."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数。一个尺寸为 $(n-1)\\times(n-1)$ 的非零二元矩阵称为**零空间矩阵**，如果在每个位置，该处的条目与矩阵内上下左右直接相邻的条目合起来恰有偶数个一。若零空间矩阵至少有一行全为零或至少有一列全为零，则称它为**复合零空间矩阵**。\n\n若存在一个尺寸为 $(n-1)\\times(n-1)$ 的零空间矩阵，且这个尺寸的零空间矩阵中没有复合零空间矩阵，则称 $n$ 为**超零空间素数**。\n\n猜想断言存在无穷多个超零空间素数。",
+          "title": "是否存在无穷多个超零空间素数？",
+          "value": "这条猜想问，是否存在边长任意大的正方形网格，使其闭邻域奇偶方程组有非零二元解，而且每个非零解的每一行和每一列都至少有一个非零条目。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William F. Klostermeyer",
+          "John Goldwasser"
+        ],
+        "locator": "The second conjecture of Klostermeyer and Goldwasser’s paper in Fibonacci Quarterly, restated as Conjecture One in Section Two on page three of Klostermeyer’s preprint.",
+        "path": "README.md",
+        "prior_credit": "William F. Klostermeyer and John Goldwasser proposed the conjecture in their 2002 paper, as credited in William F. Klostermeyer’s 2026 restatement.",
+        "revision": "7ae16f8b3363a3840d85cc1f22b5418df93670fd",
+        "sha256": "58337436eef9778453c5031a4cde83ee75f7e58d7ad2080d92fbe3279251c16d"
+      },
+      "state": "preparing",
+      "target_digest": "a547e0f66ff19fa3208456d22b6441b129ef50b0f34490416eac5efdd53f75cf"
+    }
+  }
 }
